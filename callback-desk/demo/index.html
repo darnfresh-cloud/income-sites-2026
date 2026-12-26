@@ -61,17 +61,18 @@ p{margin:0}
 .ctrl .lbl{font:500 11.5px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin:0 4px 0 6px}
 .ctrl-l{display:flex;align-items:center;gap:10px;flex-wrap:wrap;min-width:0}
 .seg{display:inline-grid;grid-template-columns:repeat(3,1fr);background:#F1EFEA;border-radius:12px;padding:4px;gap:4px}
-.seg button{appearance:none;border:0;background:transparent;font:600 14px/1 var(--sans);color:var(--ink-2);height:40px;padding:0 18px;border-radius:9px;cursor:pointer;white-space:nowrap}
+.seg.two{grid-template-columns:repeat(2,1fr)}
+.seg button{appearance:none;border:0;background:transparent;font:600 14px/1 var(--sans);color:var(--ink-2);height:44px;padding:0 18px;border-radius:9px;cursor:pointer;white-space:nowrap}
 .seg button[aria-selected="true"]{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.08),0 0 0 1px rgba(0,0,0,.03)}
 .ctrl-r{display:flex;gap:10px;align-items:center}
 .reset{appearance:none;background:none;border:0;color:var(--muted);font:600 14px var(--sans);cursor:pointer;padding:8px 10px;border-radius:8px}
 .reset:hover{color:var(--ink);background:#F1EFEA}
 
 .grid{display:grid;grid-template-columns:400px 1fr;gap:24px;margin-top:24px;align-items:start}
-.phone-col{background:linear-gradient(170deg,#13362D,#0F2922);border-radius:var(--r-lg);padding:32px 20px;display:flex;justify-content:center;position:relative;overflow:hidden}
+.phone-col{background:linear-gradient(170deg,#13362D,#0F2922);border-radius:var(--r-lg);padding:32px 20px 22px;display:flex;flex-direction:column;align-items:center;position:relative;overflow:hidden}
 .phone-col::before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(255,255,255,.07) 1px,transparent 1px);background-size:18px 18px;opacity:.7}
-.phone{position:relative;width:310px;max-width:100%;border-radius:50px;padding:10px;background:linear-gradient(160deg,#2a2f2d,#0b0d0c);box-shadow:0 30px 60px -24px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.08) inset}
-.screen{position:relative;border-radius:41px;overflow:hidden;background:#F2F2F7;height:600px;display:flex;flex-direction:column}
+.phone{position:relative;z-index:1;width:310px;max-width:100%;border-radius:50px;padding:10px;background:linear-gradient(160deg,#2a2f2d,#0b0d0c);box-shadow:0 30px 60px -24px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.08) inset}
+.screen{position:relative;border-radius:41px;overflow:hidden;background:#F2F2F7;height:640px;display:flex;flex-direction:column}
 .island{position:absolute;top:10px;left:50%;transform:translateX(-50%);width:98px;height:28px;border-radius:20px;background:#000;z-index:5}
 .status{display:flex;justify-content:space-between;align-items:center;padding:15px 26px 0;font:600 14px/1 -apple-system,"SF Pro Text",var(--sans);color:#000;height:44px;flex:none}
 .status .ic{display:flex;gap:4px;align-items:flex-end}
@@ -145,6 +146,21 @@ p{margin:0}
 .lead dd{margin:7px 0 0;font-weight:600;font-size:15px;overflow-wrap:anywhere}
 .lead dd.pend{color:#B9B4AA;font-weight:500}
 .lead dd .urg{display:inline-block;font-size:12.5px;padding:4px 9px;border-radius:7px;background:#FEE2E2;color:#991B1B}
+.lead dd .urg.n{background:#EEF5F1;color:#1C4A3D}
+.reply{flex:none;background:rgba(248,248,250,.97);border-top:1px solid #e1e1e6;padding:8px 10px 2px}
+.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.chips::-webkit-scrollbar{display:none}
+.chips[hidden]{display:none}
+.chip{flex:none;min-height:44px;padding:0 14px;border-radius:22px;border:1px solid #0A84FF;color:#0A84FF;background:#fff;font:500 13.5px/1.2 -apple-system,"SF Pro Text",var(--sans);cursor:pointer;white-space:nowrap}
+.chip:active{background:#EAF3FF}
+.rrow{display:flex;gap:8px;align-items:center}
+.rrow input{flex:1;min-width:0;height:44px;border-radius:22px;border:1px solid #d1d1d6;background:#fff;padding:0 16px;font:400 16px -apple-system,"SF Pro Text",var(--sans);color:#000;-webkit-appearance:none;appearance:none}
+.rrow input:focus{outline:none;border-color:#0A84FF}
+.rrow input[readonly]{background:#EBEBF0;color:#8a8a8e;cursor:pointer}
+.send{width:44px;height:44px;border-radius:50%;border:0;background:#0A84FF;color:#fff;display:grid;place-items:center;flex:none;cursor:pointer}
+.send svg{width:18px;height:18px}
+.send[disabled]{background:#C7C7CC;cursor:default}
+.hintline{text-align:center;font:500 11px/1 var(--mono);letter-spacing:.04em;text-transform:uppercase;color:rgba(255,255,255,.55);margin-top:14px}
 .note{margin-top:18px;display:flex;gap:12px;align-items:flex-start;background:#F6FAF8;border:1px solid #DCEBE3;border-radius:12px;padding:14px 16px;font-size:14px;color:var(--ink-2)}
 .note svg{width:18px;height:18px;flex:none;color:var(--forest-3);margin-top:2px}
 
@@ -197,7 +213,7 @@ p{margin:0}
   .ctrl-r{justify-content:space-between}
   .ctrl-r .btn{flex:1}
   .phone{width:290px}
-  .screen{height:560px}
+  .screen{height:610px}
   .p-hd{padding:18px 18px}
   .tabs{padding:6px 10px 0}
   .tp{padding:18px}
@@ -226,18 +242,23 @@ p{margin:0}
   <div class="wrap">
     <span class="badge">Interactive walkthrough · sample data</span>
     <h1>Watch a missed call become a <em>booked job.</em></h1>
-    <p>Pick a trade and press Simulate. It takes about 60 seconds, start to finish.</p>
+    <p>Pick a trade, then watch it auto-play or reply yourself as the homeowner. About 60 seconds, start to finish.</p>
   </div>
 </section>
 
 <div class="wrap console">
   <div class="ctrl">
     <div class="ctrl-l">
-      <span class="lbl">Sample call</span>
+      <span class="lbl">Trade</span>
       <div class="seg" role="tablist" aria-label="Choose a trade">
         <button role="tab" aria-selected="true" data-s="hvac">HVAC</button>
         <button role="tab" aria-selected="false" data-s="roof">Roofing</button>
         <button role="tab" aria-selected="false" data-s="resto">Restoration</button>
+      </div>
+      <span class="lbl">Mode</span>
+      <div class="seg two" role="tablist" aria-label="Demo mode">
+        <button role="tab" aria-selected="true" data-m="auto">Auto-play</button>
+        <button role="tab" aria-selected="false" data-m="reply">Reply yourself</button>
       </div>
     </div>
     <div class="ctrl-r">
@@ -263,9 +284,18 @@ p{margin:0}
             <div class="st" id="callSt">Ringing · crew on another job</div>
             <div class="btns"><span style="background:#EF4444"><svg viewBox="0 0 24 24" fill="#fff"><path d="M12 9c-3.4 0-6.4.9-8.6 2.4-.6.4-.8 1.2-.5 1.8l1.2 2.1c.3.6 1.1.8 1.7.5l2.6-1.2c.5-.2.8-.8.7-1.3l-.3-1.6c1-.3 2.1-.4 3.2-.4s2.2.1 3.2.4l-.3 1.6c-.1.5.2 1.1.7 1.3l2.6 1.2c.6.3 1.4.1 1.7-.5l1.2-2.1c.3-.6.1-1.4-.5-1.8C18.4 9.9 15.4 9 12 9z"/></svg></span><span style="background:rgba(255,255,255,.16)"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.8"><path d="M4 6h16v10H8l-4 4z"/></svg></span></div>
           </div>
+          <form class="reply" id="reply" autocomplete="off">
+            <div class="chips" id="chips" hidden></div>
+            <div class="rrow">
+              <label class="sr" for="rin" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)">Reply as the homeowner</label>
+              <input id="rin" type="text" enterkeyhint="send" maxlength="160" readonly placeholder="Tap to reply yourself">
+              <button class="send" id="send" type="submit" disabled aria-label="Send"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 16V4M5 9l5-5 5 5"/></svg></button>
+            </div>
+          </form>
           <div class="homebar"></div>
         </div>
       </div>
+      <p class="hintline" id="hint">Auto-play mode</p>
     </div>
 
     <section class="panel" aria-labelledby="h-panel">
@@ -339,6 +369,8 @@ p{margin:0}
       q3:"Got it, flagged urgent. Our on-call tech can call you tonight between 9 and 10 PM. Does that work?",
       r3:"Yes please, thank you!",
       issue:"No heat, furnace down",addr:"1842 N Maple Ave",urg:"Emergency · tonight",slot:"Tonight, 9–10 PM",
+      c1:["Furnace quit, no heat","AC is blowing warm air","Quote for a new furnace"],
+      c2:["1842 N Maple Ave, tonight","310 E Pine St, tomorrow morning","77 Birch Ln, after 5 PM"],
       fu:["Estimate sent after the repair visit","Any questions about your furnace estimate?","Happy to adjust scope, timing, or walk through options.","Still want to move forward? We can hold a slot this week.","Last check-in. Reply any time and we'll pick it back up."]},
     roof:{caller:"Daniel R.",i:"D",phone:"(208) 555-0173",clock:["6:15","6:16","6:18"],
       tb:"Hi, this is "+BIZ+". Sorry we missed your call! Is this a leak, storm damage, or a replacement estimate?",
@@ -348,6 +380,8 @@ p{margin:0}
       q3:"Flagged urgent. We can be there tomorrow 8–10 AM to tarp and inspect. Want that slot?",
       r3:"Yes, 8 AM works.",
       issue:"Storm damage, active leak",addr:"527 E Canyon Rd",urg:"Urgent · active leak",slot:"Tomorrow, 8–10 AM",
+      c1:["Roof is leaking after the storm","Missing shingles","Replacement estimate"],
+      c2:["527 E Canyon Rd, as soon as you can","88 Ridge Dr, tomorrow afternoon","14 Oak St, Friday at 10 AM"],
       fu:["Inspection done, replacement estimate sent","Any questions about the roof estimate?","Happy to walk through materials, timing, or insurance paperwork.","Storm season fills the schedule. Want us to hold a start date?","Last check-in. Reply any time and we'll pick it back up."]},
     resto:{caller:"Priya S.",i:"P",phone:"(208) 555-0119",clock:["9:08","9:08","9:10"],
       tb:"Hi, this is "+BIZ+". Sorry we missed your call! Is this about water, fire, or mold damage? Reply and we'll get you help fast.",
@@ -357,20 +391,27 @@ p{margin:0}
       q3:"Flagged emergency. A crew can be there within 90 minutes tonight. Should we send them?",
       r3:"Yes, please send them.",
       issue:"Burst pipe, standing water",addr:"330 W Orchard St",urg:"Emergency · active water",slot:"Tonight, within 90 min",
+      c1:["Pipe burst, water everywhere","Mold in the basement","Smoke damage after a fire"],
+      c2:["330 W Orchard St, right now","12 Elm Ct, tomorrow at 9 AM","5 Lake Dr, this afternoon"],
       fu:["Mitigation scope and estimate sent","Any questions about the mitigation estimate?","Happy to help with insurance photos or the claim timeline.","Want us to schedule the rebuild walkthrough?","Last check-in. Reply any time and we'll pick it back up."]}
   };
+  var URG=/\b(tonight|emergency|emergencies|leak|leaking|leaks|dripping|no heat|not heating|no ac|no air|newborn|baby|flood|flooding|flooded|burst|urgent|asap|right now|water everywhere|standing water|gas smell|smoke|fire|elderly)\b/i;
+  var TIME=/\b(tonight|today|tomorrow|asap|as soon as (?:you )?(?:can|possible)|right now|now|anytime|any time|this (?:morning|afternoon|evening|week|weekend)|(?:in the )?(?:morning|afternoon|evening)|(?:after|before|around|at|by) \d{1,2}(?::\d{2})?\s*(?:am|pm)?|\d{1,2}(?::\d{2})?\s*(?:am|pm)|(?:mon|tues?|wed(?:nes)?|thu(?:rs)?|fri|sat(?:ur)?|sun)(?:day)?|next week|weekend)\b/i;
   var $=function(id){return document.getElementById(id)};
   var reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var cur="hvac",timers=[],running=false;
+  var cur="hvac",mode="auto",timers=[],running=false,await_=0,lead={};
   function later(fn,ms){timers.push(setTimeout(fn,reduce?Math.min(ms,120):ms))}
   function clear(){timers.forEach(clearTimeout);timers=[]}
-  var msgs=$("msgs");
+  var msgs=$("msgs"),rin=$("rin"),send=$("send"),chips=$("chips");
   function add(html,cls){var d=document.createElement("div");d.className=cls+" pop";d.innerHTML=html;msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;return d}
-  function esc(s){return s.replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+  function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+  function clip(s,n){s=s.replace(/\s+/g," ").trim();return s.length>n?s.slice(0,n-1).trim()+"…":s}
+  function cap(s){return s.charAt(0).toUpperCase()+s.slice(1)}
   function typing(right){return add("<i></i><i></i><i></i>","typing"+(right?" r":""))}
   function setK(k,v,html){var dd=document.querySelector('[data-k="'+k+'"]');dd.classList.remove("pend");if(html)dd.innerHTML=v;else dd.textContent=v}
   function prog(n){document.querySelectorAll(".progress div").forEach(function(d){d.classList.toggle("on",+d.getAttribute("data-p")<=n)})}
   function state(t,c){var s=$("state");s.textContent=t;s.className="state"+(c?" "+c:"")}
+  function urgPill(u,txt){return '<span class="urg'+(u?"":" n")+'">'+esc(txt)+'</span>'}
   function renderFu(done){
     var sc=S[cur],days=["Day 0","Day 1","Day 3","Day 7","Day 14"];
     $("fuList").innerHTML=sc.fu.map(function(m,i){
@@ -378,17 +419,32 @@ p{margin:0}
       return '<li><span class="d">'+days[i].replace("Day ","D")+'</span><div><b>'+(i===0?"Estimate logged":days[i]+" check-in")+'</b><span class="m">'+(i===0?esc(m):"\u201c"+esc(m)+"\u201d")+'</span></div><span class="st">'+st+'</span></li>'
     }).join("")
   }
+  function inputState(){
+    var live=mode==="reply"&&await_>0;
+    rin.readOnly=!live;send.disabled=!live;
+    rin.placeholder=live?"Text Message":(mode==="auto"?"Tap to reply yourself":(running?"Waiting for text-back…":"Tap here to start"));
+    if(!live){rin.value="";chips.hidden=true;chips.innerHTML="";return}
+    var list=await_===1?S[cur].c1:S[cur].c2;
+    chips.innerHTML=list.map(function(c){return '<button type="button" class="chip">'+esc(c)+'</button>'}).join("");
+    chips.hidden=false;
+  }
+  function hint(){$("hint").textContent=mode==="auto"?"Auto-play mode · tap the text box to reply yourself":(await_?"Your turn: type anything, or tap a suggestion":"Reply-yourself mode")}
+  function idleHtml(){return '<div class="idle"><div class="ring"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></div><b>Ready when you are</b>'+(mode==="auto"?'Press <strong>Simulate missed call</strong> to watch the whole thing play out.':'Press <strong>Simulate missed call</strong>, then reply as the homeowner.')+'</div>'}
   function reset(){
-    clear();running=false;
-    msgs.innerHTML="";var idle=document.createElement("div");idle.className="idle";idle.innerHTML='<div class="ring"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></div><b>Ready when you are</b>Press <strong>Simulate missed call</strong> to see what the homeowner sees.';msgs.appendChild(idle);
+    clear();running=false;await_=0;lead={};
+    msgs.innerHTML=idleHtml();
     $("call").classList.add("hide");
     ["caller","tb","issue","addr","urg","slot"].forEach(function(k){var dd=document.querySelector('[data-k="'+k+'"]');dd.classList.add("pend");dd.textContent=k==="caller"?"Waiting for call":"—"});
     prog(0);state("Waiting");$("clock").textContent=S[cur].clock[0];
     $("sim").disabled=false;$("simTxt").textContent="Simulate missed call";
-    renderFu(false);
+    renderFu(false);inputState();hint();
   }
-  function run(){
-    if(running)return;reset();running=true;var sc=S[cur];
+  function finish(slot){
+    add('<div class="bt"><i><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5l3 3 7-7"/></svg></i>Booked · '+esc(slot)+'</div><p>Job details sent to the on-call tech. Quote follow-ups are queued.</p>',"booked");
+    setK("slot",slot);prog(4);state("Booked","ok");renderFu(true);
+    running=false;await_=0;inputState();hint();$("sim").disabled=false;$("simTxt").textContent="Run it again";
+  }
+  function intro(sc,after){
     $("sim").disabled=true;$("simTxt").textContent="Running…";state("Live","live");
     $("callI").textContent=sc.i;$("callSub").textContent=sc.caller+" · "+sc.phone;$("callSt").textContent="Ringing · crew on another job";
     $("call").classList.remove("hide");
@@ -399,36 +455,85 @@ p{margin:0}
       add('<span class="ico"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 3l10 10M13 6V3h-3"/></svg></span>Missed call to '+BIZ,"missed");
       setK("caller",sc.caller+" · "+sc.phone);prog(1);
     },2400);
-    var t=3300;
-    later(function(){typing(true)},t);
-    later(function(){msgs.lastChild.remove();add(esc(sc.tb),"bub out");add("Delivered · 15 sec after missed call","meta");setK("tb","Sent in 15 sec");prog(2)},t+=1300);
+    later(function(){typing(true)},3300);
+    later(function(){msgs.lastChild.remove();add(esc(sc.tb),"bub out");add("Delivered · 15 sec after missed call","meta");setK("tb","Sent in 15 sec");prog(2);after()},4600);
+  }
+  function runAuto(){
+    var sc=S[cur],t=4600;
+    intro(sc,function(){});
     later(function(){typing(false)},t+=900);
     later(function(){msgs.lastChild.remove();add(esc(sc.r1),"bub in");setK("issue",sc.issue)},t+=1500);
     later(function(){typing(true)},t+=600);
     later(function(){msgs.lastChild.remove();add(esc(sc.q2),"bub out");$("clock").textContent=sc.clock[1]},t+=1100);
     later(function(){typing(false)},t+=800);
-    later(function(){msgs.lastChild.remove();add(esc(sc.r2),"bub in");setK("addr",sc.addr);setK("urg",'<span class="urg">'+esc(sc.urg)+'</span>',true);prog(3)},t+=1500);
+    later(function(){msgs.lastChild.remove();add(esc(sc.r2),"bub in");setK("addr",sc.addr);setK("urg",urgPill(true,sc.urg),true);prog(3)},t+=1500);
     later(function(){typing(true)},t+=600);
     later(function(){msgs.lastChild.remove();add(esc(sc.q3),"bub out")},t+=1200);
     later(function(){typing(false)},t+=800);
     later(function(){msgs.lastChild.remove();add(esc(sc.r3),"bub in");$("clock").textContent=sc.clock[2]},t+=1100);
-    later(function(){
-      add('<div class="bt"><i><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8.5l3 3 7-7"/></svg></i>Booked · '+esc(sc.slot)+'</div><p>Job details sent to the on-call tech. Quote follow-ups are queued.</p>',"booked");
-      setK("slot",sc.slot);prog(4);state("Booked","ok");renderFu(true);
-      running=false;$("sim").disabled=false;$("simTxt").textContent="Run it again";
-    },t+=900);
+    later(function(){finish(sc.slot)},t+=900);
   }
-  document.querySelectorAll(".seg button").forEach(function(b){b.addEventListener("click",function(){
-    document.querySelectorAll(".seg button").forEach(function(x){x.setAttribute("aria-selected",x===b?"true":"false")});
+  function runReply(){
+    intro(S[cur],function(){await_=1;inputState();hint();setTimeout(function(){if(window.matchMedia("(hover:hover)").matches)rin.focus({preventScroll:true})},50)});
+  }
+  function run(){if(running)return;reset();running=true;inputState();if(mode==="auto")runAuto();else runReply()}
+  function parseWhere(text){
+    var parts=text.split(/\s*[,;]\s*|\s+-\s+|\.\s+/).filter(Boolean),addr=[],when=[];
+    parts.forEach(function(p){
+      var m=p.match(TIME);
+      if(!m){addr.push(p);return}
+      if(m.index>0){addr.push(p.slice(0,m.index));when.push(p.slice(m.index))}else when.push(p);
+    });
+    addr=addr.map(function(a){return a.replace(/\b(please|thanks|thank you|if possible|works|is best|best)\b/gi,"").replace(/[\s.!]+$/,"").trim()}).filter(function(a){return a.length>1});
+    when=when.map(function(w){return w.replace(/[\s.!]+$/,"").trim()}).filter(Boolean);
+    return {addr:addr.join(", "),when:when.join(", ")};
+  }
+  function onSend(text){
+    text=(text||"").trim();if(!text||!await_)return;
+    var step=await_;await_=0;inputState();hint();
+    add(esc(text),"bub in");
+    if(step===1){
+      lead.urgent=URG.test(text);
+      setK("issue",clip(cap(text),70));
+      setK("urg",urgPill(lead.urgent,lead.urgent?"Urgent · flagged":"Standard"),true);
+      var q=lead.urgent?"I'm so sorry, that sounds stressful. I've flagged this as urgent for our on-call tech. What's the service address, and when's the best time to call you?":"Thanks, we can definitely help with that. What's the service address, and when's a good time for a callback?";
+      later(function(){typing(true)},500);
+      later(function(){msgs.lastChild.remove();add(esc(q),"bub out");$("clock").textContent=S[cur].clock[1];await_=2;inputState();hint()},1800);
+    }else{
+      var w=parseWhere(text);
+      if(URG.test(text)&&!lead.urgent){lead.urgent=true;setK("urg",urgPill(true,"Urgent · flagged"),true)}
+      var slot=w.when?clip(cap(w.when),40):(lead.urgent?"Tonight, on-call tech":"Next available window");
+      setK("addr",w.addr?clip(w.addr,60):"To confirm on callback");prog(3);
+      var a="You're all set. Our "+(lead.urgent?"on-call ":"")+"tech will call you "+(w.when?w.when.toLowerCase():"shortly")+" at this number. Reply STOP to opt out of texts.";
+      later(function(){typing(true)},500);
+      later(function(){msgs.lastChild.remove();add(esc(a),"bub out");$("clock").textContent=S[cur].clock[2]},1800);
+      later(function(){finish(slot)},2500);
+    }
+  }
+  function setMode(m){
+    mode=m;document.querySelectorAll("[data-m]").forEach(function(x){x.setAttribute("aria-selected",x.getAttribute("data-m")===m?"true":"false")});
+    reset();
+  }
+  document.querySelectorAll("[data-s]").forEach(function(b){b.addEventListener("click",function(){
+    document.querySelectorAll("[data-s]").forEach(function(x){x.setAttribute("aria-selected",x===b?"true":"false")});
     cur=b.getAttribute("data-s");reset();
   })});
+  document.querySelectorAll("[data-m]").forEach(function(b){b.addEventListener("click",function(){setMode(b.getAttribute("data-m"))})});
+  rin.addEventListener("focus",function(){
+    if(mode==="auto"){rin.blur();setMode("reply");run();return}
+    if(!running&&!await_){rin.blur();run()}
+  });
+  chips.addEventListener("click",function(e){var c=e.target.closest(".chip");if(c)onSend(c.textContent)});
+  $("reply").addEventListener("submit",function(e){e.preventDefault();var v=rin.value;rin.value="";onSend(v)});
   var tabs=[["t-lead","tp-lead"],["t-fu","tp-fu"],["t-calc","tp-calc"]];
   tabs.forEach(function(p){$(p[0]).addEventListener("click",function(){tabs.forEach(function(q){var on=q[0]===p[0];$(q[0]).setAttribute("aria-selected",on?"true":"false");$(q[1]).hidden=!on})})});
   $("sim").addEventListener("click",run);$("reset").addEventListener("click",reset);
   var jv=$("jv");function calc(){var v=+jv.value,f="$"+v.toLocaleString("en-US");$("jvOut").textContent=f;$("per").textContent=f;var n=1500/v;$("need").textContent=n>=10?n.toFixed(0):n.toFixed(2).replace(/\.?0+$/,"")||"0"}
   jv.addEventListener("input",calc);calc();
+  var qs=location.search;
+  if(/[?&]mode=reply/.test(qs)){mode="reply";document.querySelectorAll("[data-m]").forEach(function(x){x.setAttribute("aria-selected",x.getAttribute("data-m")==="reply"?"true":"false")})}
   reset();
-  if(/[?&]autoplay=1/.test(location.search)){reduce=true;run()}
+  if(/[?&]autoplay=1/.test(qs)){reduce=true;run()}
 })();
 </script>
 </body>
