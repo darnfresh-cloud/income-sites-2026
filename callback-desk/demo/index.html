@@ -335,10 +335,10 @@ p{margin:0}
         <input type="range" id="jv" min="300" max="15000" step="100" value="4500">
         <div class="rng"><span>$300</span><span>$15,000</span></div>
         <div class="res">
-          <div class="k"><div class="v" id="need">0.33</div><div class="t">recovered jobs per month to cover $1,500</div></div>
+          <div class="k"><div class="v" id="need">0.17</div><div class="t">recovered jobs per month to cover $750</div></div>
           <div><div class="v" id="per">$4,500</div><div class="t">value of one recovered job</div></div>
         </div>
-        <p class="disc">Simple math: $1,500 ÷ your average job value. Your own numbers, not a guarantee or a client result.</p>
+        <p class="disc">Simple math: $750 (Founding Client rate) ÷ your average job value. Your own numbers, not a guarantee or a client result.</p>
       </div>
     </section>
   </div>
@@ -346,10 +346,10 @@ p{margin:0}
   <section class="closing" aria-labelledby="h-close">
     <div>
       <h2 id="h-close">Want this on <em>your</em> business line?</h2>
-      <p>Start with a 14-day pilot on your real missed calls. You approve every message before it goes live.</p>
+      <p>Start with a $500 30-day live pilot on your real missed calls. You approve every message before it goes live.</p>
     </div>
     <div class="acts">
-      <a class="btn btn-amber" href="/#pilot">Request 14-day pilot</a>
+      <a class="btn btn-amber" href="/#pilot">Request 30-day pilot</a>
       <a class="btn btn-ghost-dark" href="/#pricing">See pricing</a>
     </div>
   </section>
@@ -588,7 +588,7 @@ p{margin:0}
   var tabs=[["t-lead","tp-lead"],["t-fu","tp-fu"],["t-calc","tp-calc"]];
   tabs.forEach(function(p){$(p[0]).addEventListener("click",function(){tabs.forEach(function(q){var on=q[0]===p[0];$(q[0]).setAttribute("aria-selected",on?"true":"false");$(q[1]).hidden=!on})})});
   $("sim").addEventListener("click",run);$("reset").addEventListener("click",reset);
-  var jv=$("jv");function calc(){var v=+jv.value,f="$"+v.toLocaleString("en-US");$("jvOut").textContent=f;$("per").textContent=f;var n=1500/v;$("need").textContent=n>=10?n.toFixed(0):n.toFixed(2).replace(/\.?0+$/,"")||"0"}
+  var jv=$("jv");function calc(){var v=+jv.value,f="$"+v.toLocaleString("en-US");$("jvOut").textContent=f;$("per").textContent=f;var n=750/v;$("need").textContent=n>=10?n.toFixed(0):n.toFixed(2).replace(/\.?0+$/,"")||"0"}
   jv.addEventListener("input",calc);calc();
   var qs=location.search;
   if(/[?&]mode=reply/.test(qs)){mode="reply";document.querySelectorAll("[data-m]").forEach(function(x){x.setAttribute("aria-selected",x.getAttribute("data-m")==="reply"?"true":"false")})}
