@@ -126,6 +126,7 @@ p{margin:0}
 .state{font:500 11.5px/1 var(--mono);letter-spacing:.05em;text-transform:uppercase;padding:7px 10px;border-radius:999px;background:#F1EFEA;color:var(--muted);white-space:nowrap}
 .state.live{background:#FEF3C7;color:#92400E}
 .state.ok{background:#DCFCE7;color:#166534}
+.state.end{background:#EEECE6;color:#57534E}
 .tabs{display:flex;gap:4px;padding:10px 16px 0;border-bottom:1px solid var(--line-2);overflow-x:auto;scrollbar-width:none}
 .tabs::-webkit-scrollbar{display:none}
 .tabs button{appearance:none;border:0;background:none;font:600 14px/1 var(--sans);color:var(--muted);padding:12px 10px 14px;border-bottom:2px solid transparent;cursor:pointer;white-space:nowrap;margin-bottom:-1px}
@@ -399,7 +400,8 @@ p{margin:0}
   var TIME=/\b(tonight|today|tomorrow|asap|as soon as (?:you )?(?:can|possible)|right now|now|anytime|any time|this (?:morning|afternoon|evening|week|weekend)|(?:in the )?(?:morning|afternoon|evening)|(?:after|before|around|at|by) \d{1,2}(?::\d{2})?\s*(?:am|pm)?|\d{1,2}(?::\d{2})?\s*(?:am|pm)|(?:mon|tues?|wed(?:nes)?|thu(?:rs)?|fri|sat(?:ur)?|sun)(?:day)?|next week|weekend)\b/i;
   var $=function(id){return document.getElementById(id)};
   var reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  var cur="hvac",mode="auto",timers=[],running=false,await_=0,lead={};
+  var AI_URL="https://callback-desk-demo-ai.darnfresh.workers.dev";
+  var cur="hvac",mode="auto",timers=[],running=false,await_=0,lead={},hist=[],sugg=[],ended=false,convId=0;
   function later(fn,ms){timers.push(setTimeout(fn,reduce?Math.min(ms,120):ms))}
   function clear(){timers.forEach(clearTimeout);timers=[]}
   var msgs=$("msgs"),rin=$("rin"),send=$("send"),chips=$("chips");
@@ -422,16 +424,16 @@ p{margin:0}
   function inputState(){
     var live=mode==="reply"&&await_>0;
     rin.readOnly=!live;send.disabled=!live;
-    rin.placeholder=live?"Text Message":(mode==="auto"?"Tap to reply yourself":(running?"Waiting for text-back…":"Tap here to start"));
+    rin.placeholder=live?"Text Message":(ended?"Conversation ended":(mode==="auto"?"Tap to reply yourself":(running?(hist.length>1?"Northline is typing…":"Waiting for text-back…"):"Tap here to start")));
     if(!live){rin.value="";chips.hidden=true;chips.innerHTML="";return}
-    var list=await_===1?S[cur].c1:S[cur].c2;
+    var list=sugg;
     chips.innerHTML=list.map(function(c){return '<button type="button" class="chip">'+esc(c)+'</button>'}).join("");
-    chips.hidden=false;
+    chips.hidden=!list.length;
   }
   function hint(){$("hint").textContent=mode==="auto"?"Auto-play mode · tap the text box to reply yourself":(await_?"Your turn: type anything, or tap a suggestion":"Reply-yourself mode")}
   function idleHtml(){return '<div class="idle"><div class="ring"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg></div><b>Ready when you are</b>'+(mode==="auto"?'Press <strong>Simulate missed call</strong> to watch the whole thing play out.':'Press <strong>Simulate missed call</strong>, then reply as the homeowner.')+'</div>'}
   function reset(){
-    clear();running=false;await_=0;lead={};
+    clear();running=false;await_=0;lead={};hist=[];sugg=[];ended=false;convId++;
     msgs.innerHTML=idleHtml();
     $("call").classList.add("hide");
     ["caller","tb","issue","addr","urg","slot"].forEach(function(k){var dd=document.querySelector('[data-k="'+k+'"]');dd.classList.add("pend");dd.textContent=k==="caller"?"Waiting for call":"—"});
@@ -474,7 +476,7 @@ p{margin:0}
     later(function(){finish(sc.slot)},t+=900);
   }
   function runReply(){
-    intro(S[cur],function(){await_=1;inputState();hint();setTimeout(function(){if(window.matchMedia("(hover:hover)").matches)rin.focus({preventScroll:true})},50)});
+    intro(S[cur],function(){hist=[{role:"assistant",text:S[cur].tb}];sugg=S[cur].c1.slice();await_=1;inputState();hint();setTimeout(function(){if(window.matchMedia("(hover:hover)").matches)rin.focus({preventScroll:true})},50)});
   }
   function run(){if(running)return;reset();running=true;inputState();if(mode==="auto")runAuto();else runReply()}
   function parseWhere(text){
@@ -484,31 +486,88 @@ p{margin:0}
       if(!m){addr.push(p);return}
       if(m.index>0){addr.push(p.slice(0,m.index));when.push(p.slice(m.index))}else when.push(p);
     });
-    addr=addr.map(function(a){return a.replace(/\b(please|thanks|thank you|if possible|works|is best|best)\b/gi,"").replace(/[\s.!]+$/,"").trim()}).filter(function(a){return a.length>1});
+    addr=addr.map(function(a){return a.replace(/\b(please|thanks|thank you|if possible|works|is best|best)\b/gi,"").replace(/[\s.!]+$/,"").trim()}).filter(function(a){return /\d+\s+[a-z]/i.test(a)});
     when=when.map(function(w){return w.replace(/[\s.!]+$/,"").trim()}).filter(Boolean);
     return {addr:addr.join(", "),when:when.join(", ")};
   }
-  function onSend(text){
-    text=(text||"").trim();if(!text||!await_)return;
-    var step=await_;await_=0;inputState();hint();
-    add(esc(text),"bub in");
-    if(step===1){
-      lead.urgent=URG.test(text);
-      setK("issue",clip(cap(text),70));
-      setK("urg",urgPill(lead.urgent,lead.urgent?"Urgent · flagged":"Standard"),true);
-      var q=lead.urgent?"I'm so sorry, that sounds stressful. I've flagged this as urgent for our on-call tech. What's the service address, and when's the best time to call you?":"Thanks, we can definitely help with that. What's the service address, and when's a good time for a callback?";
-      later(function(){typing(true)},500);
-      later(function(){msgs.lastChild.remove();add(esc(q),"bub out");$("clock").textContent=S[cur].clock[1];await_=2;inputState();hint()},1800);
-    }else{
-      var w=parseWhere(text);
-      if(URG.test(text)&&!lead.urgent){lead.urgent=true;setK("urg",urgPill(true,"Urgent · flagged"),true)}
-      var slot=w.when?clip(cap(w.when),40):(lead.urgent?"Tonight, on-call tech":"Next available window");
-      setK("addr",w.addr?clip(w.addr,60):"To confirm on callback");prog(3);
-      var a="You're all set. Our "+(lead.urgent?"on-call ":"")+"tech will call you "+(w.when?w.when.toLowerCase():"shortly")+" at this number. Reply STOP to opt out of texts.";
-      later(function(){typing(true)},500);
-      later(function(){msgs.lastChild.remove();add(esc(a),"bub out");$("clock").textContent=S[cur].clock[2]},1800);
-      later(function(){finish(slot)},2500);
+  /* Offline fallback brain: used only if the AI endpoint is unreachable, slow, or over its daily cap. */
+  var NEG=/^(none( of (those|these|them|that|the above))?|no|nope|nah|neither|something else|other|not really|n\/a|idk|i don'?t know|not sure)[\s.!?]*$/i;
+  var STOPR=/^\s*(stop|stopall|unsubscribe|opt[\s-]?out|cancel|end|quit|stop texting( me)?|remove me)\s*[.!]*\s*$/i;
+  var CLOSER=/\b(wrong number|wrong person|didn'?t call|did not call|not looking|never ?mind|not interested|no thanks|all good|already (fixed|handled|found someone))\b/i;
+  var PRICE=/\b(how much|price|pricing|cost|charge|rates?|fee|estimate cost|expensive|cheap)\b/i;
+  var HOURS=/\b(hours|open|close|closed|weekends?|after hours|sunday|saturday)\b/i;
+  var TRADEW={hvac:/furnace|heat|heating|ac\b|a\/c|air|cool|thermostat|duct|vent|water heater|boiler|hvac|tune/i,roof:/roof|shingle|leak|gutter|hail|storm|wind|flashing|skylight|attic/i,resto:/water|flood|pipe|leak|mold|fire|smoke|damage|sewage|basement|mitigation/i};
+  var DEF={hvac:["Furnace isn't heating","AC is blowing warm air","Need a new system quote"],roof:["Roof is leaking","Storm damage to shingles","Need a roof inspection"],resto:["Water in the basement","Mold on the walls","Smoke damage cleanup"]};
+  function nextAsk(){
+    if(!lead.issue)return {q:"What's going on at the property?",c:DEF[cur]};
+    if(!lead.address&&!lead.slot)return {q:"What's the service address, and when's the best time for a callback?",c:["412 W 3rd St, tomorrow morning","1842 N Maple Ave, tonight","88 Ridge Dr, after 5 PM"]};
+    if(!lead.address)return {q:"What's the service address?",c:["412 W 3rd St","1842 N Maple Ave","88 Ridge Dr"]};
+    if(!lead.slot)return {q:"When's the best time for a callback?",c:["Tonight after 6","Tomorrow morning","Anytime today"]};
+    return null;
+  }
+  function localBrain(text){
+    var t=text.trim(),u=lead.urgency||null;
+    if(STOPR.test(t))return {reply:"You've been opted out and won't receive any more texts from "+BIZ+".",status:"opted_out",suggestions:[]};
+    if(CLOSER.test(t)&&!lead.issue)return {reply:"Sorry about that! Looks like our text reached the wrong person. Have a great day.",status:"closed",suggestions:[]};
+    var pre="";
+    if(PRICE.test(t))pre="Pricing depends on the job, and a tech can give you a quick quote by phone. ";
+    else if(HOURS.test(t))pre="Our office team can confirm hours, and an on-call tech covers urgent jobs after hours. ";
+    else if(/^(do|can|will) you\b/i.test(t))pre=(TRADEW[cur].test(t)?"Yes, that's something our team can take a look at. ":"That may be outside what our team handles, but tell me more and I'll check. ");
+    var isQ=!!pre||/\?\s*$/.test(t);
+    if(NEG.test(t)&&!lead.issue)return {reply:"No problem. What's going on at the property, so I can see if our team can help?",status:"qualifying",suggestions:DEF[cur]};
+    var w=parseWhere(t);
+    if(!lead.issue&&!isQ){
+      var rest=t;if(w.addr)rest=rest.replace(w.addr,"");if(w.when)rest=rest.replace(w.when,"");rest=rest.replace(/^[\s,.;-]+|[\s,.;-]+$/g,"");
+      if(rest.split(/\s+/).length>=2&&!/^(hi|hello|hey|yes|yeah|ok|okay|help|call me)\b/i.test(rest))lead.issue=clip(cap(rest),70);
     }
+    if(lead.issue&&w.addr&&!lead.address)lead.address=clip(w.addr,60);
+    if(lead.issue&&w.when&&!lead.slot)lead.slot=clip(cap(w.when),40);
+    if(lead.issue&&!u)u=URG.test(lead.issue+" "+t)?"urgent":"standard";else if(URG.test(t)&&lead.issue)u="urgent";
+    lead.urgency=u;
+    var n=nextAsk();
+    if(!n)return {reply:"You're all set. Our "+(u!=="standard"?"on-call ":"")+"tech will call you "+lead.slot.toLowerCase()+" at this number. Service address: "+lead.address+".",status:"booked",issue:lead.issue,address:lead.address,booked_slot:lead.slot,urgency:u,suggestions:[]};
+    var ack=pre||(lead.issue&&hist.filter(function(m){return m.role==="user"}).length<=2&&!lead.address?(u==="urgent"?"Sorry you're dealing with that. I've flagged it as urgent. ":"Thanks, that's something our team can help with. "):"Got it. ");
+    return {reply:ack+n.q,status:"qualifying",issue:lead.issue||null,address:lead.address||null,booked_slot:lead.slot||null,urgency:u,suggestions:n.c};
+  }
+  function askAI(){
+    var ctl=window.AbortController?new AbortController():null,tm=setTimeout(function(){if(ctl)ctl.abort()},6000);
+    return fetch(AI_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({trade:cur,history:hist.slice(-16),state:{issue:lead.issue||null,address:lead.address||null,urgency:lead.urgency||null,booked_slot:lead.slot||null}}),signal:ctl?ctl.signal:undefined})
+      .then(function(r){clearTimeout(tm);if(!r.ok)throw new Error("http "+r.status);return r.json()})
+      .then(function(j){if(!j||typeof j.reply!=="string"||!j.status)throw new Error("bad");return j})
+      .catch(function(e){clearTimeout(tm);throw e});
+  }
+  var UL={emergency:"Emergency · flagged",urgent:"Urgent · flagged",standard:"Standard"};
+  function apply(res){
+    if(res.issue){lead.issue=res.issue;setK("issue",clip(cap(res.issue),70))}
+    if(res.urgency&&lead.issue){lead.urgency=res.urgency;setK("urg",urgPill(res.urgency!=="standard",UL[res.urgency]||"Standard"),true)}
+    if(res.address){lead.address=res.address;setK("addr",clip(res.address,60))}
+    if(res.booked_slot)lead.slot=cap(res.booked_slot);
+    if(lead.issue&&lead.address)prog(3);
+    add(esc(res.reply),"bub out");hist.push({role:"assistant",text:res.reply});
+    if(res.status==="booked"&&lead.issue&&lead.address&&lead.slot){later(function(){finish(clip(lead.slot,40))},600);return}
+    if(res.status==="closed"||res.status==="opted_out"){
+      ended=true;running=false;await_=0;sugg=[];
+      state(res.status==="closed"?"Closed":"Opted out","end");
+      $("sim").disabled=false;$("simTxt").textContent="Run it again";
+      inputState();$("hint").textContent=res.status==="closed"?"Conversation closed · nothing booked":"Opted out · no more texts will be sent";return;
+    }
+    sugg=(res.suggestions||[]).slice(0,3);await_=1;inputState();hint();
+  }
+  function onSend(text){
+    text=(text||"").trim().slice(0,300);if(!text||!await_||ended)return;
+    var id=convId;await_=0;sugg=[];inputState();hint();
+    add(esc(text),"bub in");hist.push({role:"user",text:text});
+    $("clock").textContent=S[cur].clock[Math.min(2,Math.ceil(hist.length/3))];
+    var dots,t0=Date.now();
+    later(function(){dots=typing(true)},350);
+    askAI().catch(function(){return localBrain(text)}).then(function(res){
+      var wait=Math.max(0,1100-(Date.now()-t0));
+      setTimeout(function(){
+        if(id!==convId)return;
+        if(dots&&dots.parentNode)dots.remove();else{var l=msgs.querySelector(".typing");if(l)l.remove()}
+        apply(res);
+      },reduce?0:wait);
+    });
   }
   function setMode(m){
     mode=m;document.querySelectorAll("[data-m]").forEach(function(x){x.setAttribute("aria-selected",x.getAttribute("data-m")===m?"true":"false")});
@@ -521,6 +580,7 @@ p{margin:0}
   document.querySelectorAll("[data-m]").forEach(function(b){b.addEventListener("click",function(){setMode(b.getAttribute("data-m"))})});
   rin.addEventListener("focus",function(){
     if(mode==="auto"){rin.blur();setMode("reply");run();return}
+    if(ended){rin.blur();return}
     if(!running&&!await_){rin.blur();run()}
   });
   chips.addEventListener("click",function(e){var c=e.target.closest(".chip");if(c)onSend(c.textContent)});
