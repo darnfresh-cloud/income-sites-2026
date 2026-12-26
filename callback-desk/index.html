@@ -511,14 +511,14 @@ footer{background:#0B201A;color:rgba(255,255,255,.7);padding:64px 0 max(48px,cal
           <div class="field full"><label for="f-contact">Phone or email</label><input id="f-contact" name="contact" autocomplete="email" placeholder="you@company.com"><span class="em">Enter a valid phone number or email.</span></div>
         </div>
         <button class="btn btn-amber submit" type="submit">Request my 14-day pilot</button>
-        <div class="alt">Prefer email? <a href="mailto:darnfresh@gmail.com?subject=CallBack%20Desk%2014-Day%20Pilot">darnfresh@gmail.com</a></div>
+        <div class="alt">Prefer email? <a href="mailto:jordan@callbackdeskhq.com?subject=CallBack%20Desk%2014-Day%20Pilot">jordan@callbackdeskhq.com</a></div>
       </form>
       <div class="done" role="status" aria-live="polite">
         <div class="okico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>
         <h3>Almost done. Send it from your email.</h3>
         <p id="doneMsg">We opened a pre-filled email with your details. Hit send and you'll get a personal reply. If nothing opened, use the button below.</p>
         <div class="acts">
-          <a class="btn btn-forest" id="mailBtn" href="mailto:darnfresh@gmail.com?subject=CallBack%20Desk%2014-Day%20Pilot">Open email</a>
+          <a class="btn btn-forest" id="mailBtn" href="mailto:jordan@callbackdeskhq.com?subject=CallBack%20Desk%2014-Day%20Pilot">Open email</a>
           <button class="btn btn-ghost" type="button" id="editBtn">Edit details</button>
         </div>
       </div>
@@ -557,7 +557,7 @@ footer{background:#0B201A;color:rgba(255,255,255,.7);padding:64px 0 max(48px,cal
         <p>Managed missed-call recovery and quote follow-up for home-service contractors.</p>
       </div>
       <div><h4>Explore</h4><ul><li><a href="/demo/">Live demo</a></li><li><a href="#how">How it works</a></li><li><a href="#pricing">Pricing</a></li><li><a href="#faq">FAQ</a></li></ul></div>
-      <div><h4>Contact</h4><ul><li><a href="mailto:darnfresh@gmail.com?subject=CallBack%20Desk%2014-Day%20Pilot">darnfresh@gmail.com</a></li><li><a href="#pilot">Request a pilot</a></li></ul></div>
+      <div><h4>Contact</h4><ul><li><a href="mailto:jordan@callbackdeskhq.com?subject=CallBack%20Desk%2014-Day%20Pilot">jordan@callbackdeskhq.com</a></li><li><a href="#pilot">Request a pilot</a></li></ul></div>
     </div>
     <div class="legal"><span>© 2026 CallBack Desk</span><span>Conversations, names, and figures shown on this site are sample data.</span></div>
   </div>
@@ -585,7 +585,7 @@ footer{background:#0B201A;color:rgba(255,255,255,.7);padding:64px 0 max(48px,cal
     if(first){ first.focus(); return; }
     var g=function(id){return document.getElementById(id).value.trim()};
     var body="Hi, I'd like to request a 14-day CallBack Desk pilot.\n\nName: "+g("f-name")+"\nBusiness: "+g("f-biz")+"\nTrade: "+g("f-trade")+"\nBest contact: "+g("f-contact")+"\n";
-    var href="mailto:darnfresh@gmail.com?subject="+encodeURIComponent("CallBack Desk 14-Day Pilot: "+g("f-biz"))+"&body="+encodeURIComponent(body);
+    var href="mailto:jordan@callbackdeskhq.com?subject="+encodeURIComponent("CallBack Desk 14-Day Pilot: "+g("f-biz"))+"&body="+encodeURIComponent(body);
     document.getElementById("mailBtn").href=href;
     card.classList.add("sent");
     window.location.href=href;

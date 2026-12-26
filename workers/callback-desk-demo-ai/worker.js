@@ -1,5 +1,5 @@
 
-const ALLOWED = ["https://callback-desk.onrender.com", "http://localhost:8771"];
+const ALLOWED = ["https://callbackdeskhq.com", "https://www.callbackdeskhq.com", "https://callback-desk.onrender.com", "http://localhost:8771"];
 const BIZ = "Northline Home Services";
 const TRADES = {
   hvac: "HVAC (heating, cooling, furnaces, AC, heat pumps, water heaters, thermostats, ductwork)",
