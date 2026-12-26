@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CallBack Desk · Managed Missed-Call Recovery &amp; Lead Follow-Up</title>
+<meta name="description" content="Done-for-you missed-call text-back, instant web-form response, and 14-day quote follow-up for HVAC, roofing, plumbing, and restoration contractors. $1,500/month.">
+<style>
+  :root{
+    --bg:#ffffff; --alt:#f7f8fa; --ink:#0b1220; --ink-2:#3b4556; --muted:#667085; --faint:#98a2b3;
+    --line:#e4e7ec; --line-2:#eef0f3;
+    --brand:#0f5f5c; --brand-ink:#0b4a48; --brand-soft:#e8f3f2; --brand-line:#c5e0de;
+    --amber:#b54708; --amber-soft:#fffaeb; --amber-line:#fedf89;
+    --green:#067647; --green-soft:#ecfdf3; --green-line:#abefc6;
+    --radius:14px;
+    --shadow:0 1px 2px rgba(16,24,40,.05);
+    --shadow-lg:0 20px 40px -20px rgba(16,24,40,.22), 0 2px 6px rgba(16,24,40,.05);
+    --font:"Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;font-family:var(--font);color:var(--ink);background:var(--bg);font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  :focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+  .container{max-width:1160px;margin:0 auto;padding:0 24px}
+
+  header{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.92);backdrop-filter:saturate(180%) blur(8px);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;gap:28px;height:64px}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:650;letter-spacing:-.01em;font-size:16.5px;text-decoration:none}
+  .logo-mark{width:28px;height:28px;border-radius:8px;background:var(--brand);display:grid;place-items:center}
+  .logo-mark svg{width:16px;height:16px}
+  .nav-links{display:flex;gap:22px;margin-left:12px}
+  .nav-links a{text-decoration:none;color:var(--ink-2);font-size:14.5px;font-weight:500}
+  .nav-links a:hover{color:var(--ink)}
+  .nav-cta{margin-left:auto;display:flex;gap:10px;align-items:center}
+
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:9px;padding:10px 16px;font-size:14.5px;font-weight:600;border:1px solid transparent;text-decoration:none;white-space:nowrap;transition:background .15s}
+  .btn svg{width:16px;height:16px}
+  .btn-primary{background:var(--brand);color:#fff}
+  .btn-primary:hover{background:var(--brand-ink)}
+  .btn-secondary{background:#fff;border-color:#d0d5dd;color:var(--ink);box-shadow:var(--shadow)}
+  .btn-secondary:hover{background:#f9fafb}
+  .btn-lg{padding:12px 20px;font-size:15.5px;border-radius:10px}
+  .btn-sm{padding:7px 12px;font-size:14px}
+
+  /* Hero */
+  .hero{padding:72px 0 64px;border-bottom:1px solid var(--line-2)}
+  .hero-grid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:56px;align-items:center}
+  .eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;color:var(--brand-ink);background:var(--brand-soft);border:1px solid var(--brand-line);padding:4px 10px;border-radius:999px;margin-bottom:18px}
+  h1{font-size:50px;line-height:1.06;letter-spacing:-.03em;margin:0 0 18px;font-weight:680}
+  .hero p.sub{font-size:18.5px;color:var(--ink-2);margin:0 0 28px;max-width:540px}
+  .hero-actions{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+  .hero-note{margin-top:18px;font-size:13.5px;color:var(--muted);display:flex;gap:18px;flex-wrap:wrap}
+  .hero-note span{display:inline-flex;align-items:center;gap:6px}
+  .check{width:15px;height:15px;color:var(--brand);flex:none}
+
+  /* Hero mock */
+  .mock{background:var(--alt);border:1px solid var(--line);border-radius:18px;padding:22px;box-shadow:var(--shadow-lg)}
+  .mock-h{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}
+  .mock-h b{font-size:14px}
+  .pill{font-size:11.5px;font-weight:600;padding:2px 8px;border-radius:999px;border:1px solid var(--amber-line);background:var(--amber-soft);color:var(--amber)}
+  .flow{display:flex;flex-direction:column;gap:10px}
+  .fitem{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;display:flex;gap:12px;align-items:flex-start;box-shadow:var(--shadow)}
+  .ficon{width:34px;height:34px;border-radius:9px;display:grid;place-items:center;flex:none;background:#f2f4f7;color:var(--ink-2)}
+  .ficon svg{width:17px;height:17px}
+  .ficon.red{background:#fef3f2;color:#b42318}
+  .ficon.brand{background:var(--brand-soft);color:var(--brand-ink)}
+  .ficon.green{background:var(--green-soft);color:var(--green)}
+  .fitem .t{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+  .fitem b{display:block;font-size:14px;font-weight:620;margin:1px 0}
+  .fitem p{margin:0;font-size:13.5px;color:var(--ink-2)}
+  .bubble{display:inline-block;background:var(--brand);color:#fff;border-radius:14px;border-bottom-left-radius:4px;padding:6px 10px;font-size:13px;margin-top:6px;line-height:1.4}
+
+  section{padding:80px 0}
+  .sec-head{max-width:680px;margin-bottom:40px}
+  .sec-head.center{margin-left:auto;margin-right:auto;text-align:center}
+  .kicker{font-size:12.5px;font-weight:650;letter-spacing:.07em;text-transform:uppercase;color:var(--brand);margin:0 0 10px}
+  h2{font-size:34px;line-height:1.15;letter-spacing:-.025em;margin:0 0 12px;font-weight:660}
+  .sec-head p{margin:0;color:var(--ink-2);font-size:17px}
+
+  .problem{background:var(--alt);border-top:1px solid var(--line-2);border-bottom:1px solid var(--line-2)}
+  .prob-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .pcard{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:22px}
+  .pcard .num{font-size:13px;font-weight:650;color:var(--brand);margin-bottom:10px}
+  .pcard h3{font-size:17px;margin:0 0 6px;font-weight:640;letter-spacing:-.01em}
+  .pcard p{margin:0;color:var(--ink-2);font-size:14.5px}
+
+  .feat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .feat{border:1px solid var(--line);border-radius:var(--radius);padding:24px;background:#fff}
+  .feat .ficon{margin-bottom:16px;width:38px;height:38px}
+  .feat h3{font-size:17px;margin:0 0 6px;font-weight:640;letter-spacing:-.01em}
+  .feat p{margin:0;color:var(--ink-2);font-size:14.5px}
+
+  .how{background:var(--alt);border-top:1px solid var(--line-2);border-bottom:1px solid var(--line-2)}
+  .how-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+  .hstep{position:relative;padding-top:18px;border-top:2px solid var(--line)}
+  .hstep.hl{border-top-color:var(--brand)}
+  .hstep .n{font-size:12.5px;font-weight:650;color:var(--brand);letter-spacing:.04em}
+  .hstep h3{font-size:16.5px;margin:6px 0 6px;font-weight:640}
+  .hstep p{margin:0;font-size:14.5px;color:var(--ink-2)}
+
+  /* Pricing */
+  .price-grid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,.75fr);gap:24px;align-items:stretch}
+  .price{border:1px solid var(--line);border-radius:18px;padding:32px;display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:32px;box-shadow:var(--shadow)}
+  .price .plan{font-size:14px;font-weight:650;color:var(--brand)}
+  .price .amt{font-size:52px;font-weight:680;letter-spacing:-.035em;line-height:1;margin:10px 0 4px}
+  .price .amt small{font-size:18px;font-weight:550;color:var(--muted);letter-spacing:0}
+  .price .per{color:var(--ink-2);font-size:14.5px;margin:0 0 20px}
+  .price ul,.pilot ul{list-style:none;padding:0;margin:0}
+  .price li,.pilot li{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;color:var(--ink-2);padding:6px 0}
+  .price li svg,.pilot li svg{margin-top:4px}
+  .price .actions{display:flex;flex-direction:column;gap:10px;margin-top:22px}
+  .pilot{border:1px solid var(--brand-line);background:var(--brand-soft);border-radius:18px;padding:32px;display:flex;flex-direction:column}
+  .pilot .plan{font-size:14px;font-weight:650;color:var(--brand-ink)}
+  .pilot h3{font-size:24px;margin:8px 0 8px;letter-spacing:-.02em;font-weight:660}
+  .pilot p{margin:0 0 12px;color:var(--ink-2);font-size:14.5px}
+  .pilot .btn{margin-top:auto;align-self:flex-start}
+
+  /* Demo band */
+  .band{background:#0b1220;color:#fff;border-radius:20px;padding:44px 48px;display:flex;justify-content:space-between;align-items:center;gap:32px}
+  .band h2{color:#fff;margin-bottom:8px}
+  .band p{margin:0;color:#cbd5e1;font-size:16.5px;max-width:560px}
+  .band .btn-primary{background:#fff;color:var(--ink)}
+  .band .btn-primary:hover{background:#f2f4f7}
+
+  /* FAQ */
+  .faq{max-width:800px;margin:0 auto}
+  details{border-bottom:1px solid var(--line);padding:18px 0}
+  details:first-of-type{border-top:1px solid var(--line)}
+  summary{cursor:pointer;font-weight:620;font-size:16.5px;list-style:none;display:flex;justify-content:space-between;gap:16px;align-items:center}
+  summary::-webkit-details-marker{display:none}
+  summary::after{content:"";width:9px;height:9px;border-right:1.8px solid var(--muted);border-bottom:1.8px solid var(--muted);transform:rotate(45deg);transition:transform .15s;flex:none;margin-right:4px}
+  details[open] summary::after{transform:rotate(-135deg)}
+  details p{margin:10px 0 0;color:var(--ink-2);font-size:15px;max-width:720px}
+
+  footer{border-top:1px solid var(--line);padding:32px 0;color:var(--muted);font-size:13.5px}
+  .foot{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
+  .foot .logo{font-size:15px;color:var(--ink)}
+
+  @media (max-width:960px){
+    .hero-grid,.price-grid{grid-template-columns:1fr}
+    h1{font-size:40px}
+    .prob-grid,.feat-grid{grid-template-columns:1fr 1fr}
+    .how-grid{grid-template-columns:1fr 1fr}
+    .price{grid-template-columns:1fr}
+    .nav-links{display:none}
+  }
+  @media (max-width:600px){
+    .container{padding:0 18px}
+    section{padding:56px 0}
+    .hero{padding:44px 0}
+    h1{font-size:34px}
+    h2{font-size:28px}
+    .prob-grid,.feat-grid,.how-grid{grid-template-columns:1fr}
+    .band{flex-direction:column;align-items:flex-start;padding:32px 24px}
+    .price,.pilot{padding:24px}
+    .nav-cta .btn-secondary{display:none}
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="container nav">
+    <a class="logo" href="#top"><span class="logo-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7A2 2 0 0 1 22 16.9z"/><path d="M15 3h6v6"/></svg></span>CallBack Desk</a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="#included">What's included</a>
+      <a href="#how">How it works</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">FAQ</a>
+    </nav>
+    <div class="nav-cta">
+      <a class="btn btn-secondary btn-sm" href="/demo/">Live demo</a>
+      <a class="btn btn-primary btn-sm" href="#pricing">See pricing</a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="eyebrow">For HVAC, roofing, plumbing &amp; restoration contractors</span>
+        <h1>Every missed call gets a text back in seconds.</h1>
+        <p class="sub">CallBack Desk is a managed missed-call recovery and lead follow-up service. We set it up, write the messages with you, qualify each lead, book the callback or estimate, and follow up on open quotes, so fewer jobs slip to the next company that answers.</p>
+        <div class="hero-actions">
+          <a class="btn btn-primary btn-lg" href="/demo/">Try the 60-second live demo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
+          <a class="btn btn-secondary btn-lg" href="#pricing">See what's included</a>
+        </div>
+        <div class="hero-note">
+          <span><svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Done for you</span>
+          <span><svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>14-day pilot option</span>
+          <span><svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>No software to learn</span>
+        </div>
+      </div>
+
+      <div class="mock" aria-label="Sample missed-call recovery flow">
+        <div class="mock-h"><b>Lead recovery · sample</b><span class="pill">Sample data</span></div>
+        <div class="flow">
+          <div class="fitem">
+            <span class="ficon red"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7A2 2 0 0 1 22 16.9z"/><line x1="17" y1="3" x2="22" y2="8"/><line x1="22" y1="3" x2="17" y2="8"/></svg></span>
+            <div><div class="t">7:42 PM</div><b>Missed call from Maria G.</b><p>Furnace not heating. Your crew is on another job.</p></div>
+          </div>
+          <div class="fitem">
+            <span class="ficon brand"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span>
+            <div><div class="t">7:42 PM + 15 sec</div><b>Automatic text-back sent</b><span class="bubble">Hi, this is Northline Home Services. Sorry we missed your call! Are you looking for heating or cooling help?</span></div>
+          </div>
+          <div class="fitem">
+            <span class="ficon brand"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg></span>
+            <div><div class="t">7:44 PM</div><b>Lead qualified by text</b><p>Issue, service address, and urgency captured in the conversation.</p></div>
+          </div>
+          <div class="fitem">
+            <span class="ficon green"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/><path d="m9 16 2 2 4-4"/></svg></span>
+            <div><div class="t">7:45 PM</div><b>Callback booked: tonight, 9–10 PM</b><p>Logged in your Lead Recovery Inbox with Day 1, Day 3, and Day 7 quote follow-ups.</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="problem">
+    <div class="container">
+      <div class="sec-head">
+        <p class="kicker">The gap</p>
+        <h2>The phone rings while your team is on a roof, in an attic, or under a sink.</h2>
+        <p>Most callers with an urgent problem won't leave a voicemail. They call the next company on the list. And quotes that go quiet often just needed one more follow-up.</p>
+      </div>
+      <div class="prob-grid">
+        <div class="pcard"><div class="num">01</div><h3>Missed calls go cold fast</h3><p>A text within seconds keeps the conversation open while the homeowner is still holding their phone.</p></div>
+        <div class="pcard"><div class="num">02</div><h3>Web forms wait too long</h3><p>A form filled out at night can sit until morning. We reply right away and start qualifying the job.</p></div>
+        <div class="pcard"><div class="num">03</div><h3>Open quotes get forgotten</h3><p>Busy weeks push follow-up aside. Scheduled Day 1, Day 3, and Day 7 check-ins keep estimates moving.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="included">
+    <div class="container">
+      <div class="sec-head">
+        <p class="kicker">What's included</p>
+        <h2>A managed service, not another app for your team to run.</h2>
+        <p>We handle setup, message writing, monitoring, and adjustments. You get booked appointments and a clear weekly summary.</p>
+      </div>
+      <div class="feat-grid">
+        <div class="feat"><span class="ficon brand"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7A2 2 0 0 1 22 16.9z"/></svg></span><h3>Done-for-you missed-call text-back</h3><p>When a call goes unanswered, the caller gets a friendly text from your business within seconds, day or night.</p></div>
+        <div class="feat"><span class="ficon brand"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/><path d="M7 13h6M7 16h4"/></svg></span><h3>Instant web-form response</h3><p>Website quote and contact forms trigger an immediate text or email reply, so online leads hear from you first.</p></div>
+        <div class="feat"><span class="ficon brand"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></span><h3>Lead qualification &amp; booking</h3><p>The conversation collects the issue, address, and urgency, flags emergencies, and offers callback or estimate times you approve.</p></div>
+        <div class="feat"><span class="ficon brand"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/><path d="M12 7v5l3 2"/></svg></span><h3>14-day quote follow-up</h3><p>Open estimates get polite check-ins on Day 1, Day 3, Day 7, and through day 14. Follow-up stops the moment the customer replies, books, or opts out.</p></div>
+        <div class="feat"><span class="ficon brand"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V9M10 19V5M16 19v-7M22 19H2"/></svg></span><h3>Weekly recovered-lead summary</h3><p>Every week you get a simple report: missed calls caught, leads qualified, appointments booked, and quotes followed up.</p></div>
+        <div class="feat"><span class="ficon brand"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></span><h3>Zero software headaches</h3><p>No dashboards to learn and nothing for your techs to install. We work alongside the phone number and tools you already use.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="how" id="how">
+    <div class="container">
+      <div class="sec-head">
+        <p class="kicker">How it works</p>
+        <h2>From missed call to booked estimate.</h2>
+      </div>
+      <div class="how-grid">
+        <div class="hstep hl"><div class="n">STEP 1</div><h3>A call goes unanswered</h3><p>Or a web form comes in after hours. Nothing changes for the caller except what happens next.</p></div>
+        <div class="hstep hl"><div class="n">STEP 2</div><h3>Text-back in seconds</h3><p>The customer gets a short, friendly message in your business name, written and approved by you.</p></div>
+        <div class="hstep hl"><div class="n">STEP 3</div><h3>Qualify and book</h3><p>We collect the issue, address, and urgency, then offer a callback or estimate slot. Urgent jobs are flagged to your on-call person.</p></div>
+        <div class="hstep hl"><div class="n">STEP 4</div><h3>Follow up and report</h3><p>Open quotes get scheduled follow-ups for up to 14 days, and you get a weekly summary of recovered leads.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="pricing">
+    <div class="container">
+      <div class="sec-head">
+        <p class="kicker">Pricing</p>
+        <h2>One flat monthly price. Fully managed.</h2>
+        <p>Try it on a 14-day pilot first and judge it on the leads it recovers for your business.</p>
+      </div>
+      <div class="price-grid">
+        <div class="price">
+          <div>
+            <div class="plan">Managed Missed-Call &amp; Lead Follow-Up Retainer</div>
+            <div class="amt">$1,500<small> /mo</small></div>
+            <p class="per">Month to month. Setup, message writing, and monitoring included.</p>
+            <div class="actions">
+              <a class="btn btn-primary btn-lg" href="/demo/">See the live demo</a>
+              <a class="btn btn-secondary" href="#faq">Read common questions</a>
+            </div>
+          </div>
+          <ul>
+            <li><svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Done-for-you missed-call text-back</li>
+            <li><svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Instant response to web-form inquiries</li>
+            <li><svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Lead qualification and callback / estimate booking</li>
+            <li><svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>14-day quote follow-up (Day 1, Day 3, Day 7, and beyond)</li>
+            <li><svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Weekly recovered-lead summary</li>
+            <li><svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Message wording approved by you before launch</li>
+            <li><svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Zero software headaches for your team</li>
+          </ul>
+        </div>
+        <div class="pilot">
+          <div class="plan">Lower-risk start</div>
+          <h3>14-day pilot option</h3>
+          <p>Start with a 14-day pilot on your real missed calls and web forms. At the end, you review the recovered-lead summary and decide whether to continue monthly.</p>
+          <ul>
+            <li><svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Same setup and service as the monthly retainer</li>
+            <li><svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Clear summary of every lead handled during the pilot</li>
+            <li><svg class="check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>Continue only if it's worth it for you</li>
+          </ul>
+          <a class="btn btn-secondary" href="/demo/" style="margin-top:18px">Preview it in the demo</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="container">
+      <div class="band">
+        <div>
+          <h2>See it work in 60 seconds.</h2>
+          <p>Simulate a missed HVAC, roofing, or plumbing call, reply as the homeowner, and watch the lead get qualified, booked, and logged for follow-up.</p>
+        </div>
+        <a class="btn btn-primary btn-lg" href="/demo/">Open the live demo <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" style="padding-top:8px">
+    <div class="container">
+      <div class="sec-head center"><p class="kicker">FAQ</p><h2>Common questions</h2></div>
+      <div class="faq">
+        <details open><summary>Do I need to change my phone number?</summary><p>Usually not. Setup depends on your phone provider, and we walk through the options with you. Your customers keep calling the number they already know.</p></details>
+        <details><summary>Will the texts sound like my business?</summary><p>Yes. Messages go out in your business name, and you approve the wording, tone, and booking times before anything goes live.</p></details>
+        <details><summary>What happens with emergencies?</summary><p>Urgent jobs, like no heat, an active roof leak, or a burst pipe, are flagged right away so your on-call person can respond directly.</p></details>
+        <details><summary>Does this replace my office staff?</summary><p>No. It covers the calls and follow-ups that slip through when your team is busy, and hands qualified, booked leads back to your people.</p></details>
+        <details><summary>How do customers opt out of texts?</summary><p>Every automated sequence honors opt-out requests such as replying STOP, and follow-ups stop as soon as a customer replies or books.</p></details>
+        <details><summary>Is there a contract?</summary><p>The retainer is month to month, and you can start with the 14-day pilot.</p></details>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container foot">
+    <a class="logo" href="#top"><span class="logo-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7A2 2 0 0 1 22 16.9z"/></svg></span>CallBack Desk</a>
+    <span>Managed missed-call recovery and lead follow-up for contractors.</span>
+    <span>Demo conversations and figures are sample data.</span>
+  </div>
+</footer>
+</body>
+</html>
