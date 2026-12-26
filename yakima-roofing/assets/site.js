@@ -2,11 +2,12 @@
    LEAD ROUTING: set LEAD_WEBHOOK_URL to the endpoint that receives leads
    (for example a form backend, Zapier/Make webhook, or a Cloudflare Pages Function).
    While it is empty, the form validates but does NOT send or store anything,
-   and tells the visitor this is a preview. */
+   and tells the visitor this is a preview. It is now set to the live
+   yakima-leads-intake Worker, which stores each lead and emails a notification. */
 (function () {
   "use strict";
 
-  var LEAD_WEBHOOK_URL = ""; // placeholder — leave empty until lead routing is set up
+  var LEAD_WEBHOOK_URL = "https://yakima-leads-intake.darnfresh.workers.dev/lead"; // live lead capture (Cloudflare Worker)
   var SITE_ID = document.documentElement.getAttribute("data-site") || "leadgen-site";
 
   // Mobile menu
