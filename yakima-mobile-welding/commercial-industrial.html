@@ -77,7 +77,9 @@
     <div class="quote-card" id="quote">
   <h2>Request a welding quote</h2>
   <p class="sub">Tell us what needs welding. We pass your request to an independent local welding specialist serving your area.</p>
-  <form class="quote-form form-grid two" novalidate>
+  <form class="quote-form form-grid two" method="post" action="https://yakima-leads-intake.darnfresh.workers.dev/lead" novalidate>
+    <input type="hidden" name="site" value="yakima-mobile-welding">
+    <input type="hidden" name="page" value="/commercial-industrial.html">
     <div class="field">
       <label for="commercial-industrial-name">Your name</label>
       <input id="commercial-industrial-name" name="name" type="text" autocomplete="name" required aria-describedby="commercial-industrial-name-err">
