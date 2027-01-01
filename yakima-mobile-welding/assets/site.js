@@ -45,10 +45,14 @@
     var startedAt = Date.now();
 
     if (preset) {
-      var sel = form.querySelector("[name=service]");
+      var sel = form.querySelector("select[name=service]");
       if (sel) {
         Array.prototype.forEach.call(sel.options, function (o) {
           if (o.value.toLowerCase() === preset.toLowerCase()) sel.value = o.value;
+        });
+      } else {
+        Array.prototype.forEach.call(form.querySelectorAll('input[type=radio][name=service]'), function (o) {
+          if (o.value.toLowerCase() === preset.toLowerCase()) o.checked = true;
         });
       }
     }
@@ -58,8 +62,10 @@
     function validateField(input) {
       var ok = true;
       var v = (input.value || "").trim();
-      if (input.type === "checkbox") {
-        ok = input.checked;
+      if (input.type === "radio") {
+        ok = !input.required || !!form.querySelector('input[type=radio][name="' + input.name + '"]:checked');
+      } else if (input.type === "checkbox") {
+        ok = !input.required || input.checked;
       } else if (input.required && !v) {
         ok = false;
       } else if (input.type === "tel" && v) {
@@ -109,7 +115,14 @@
 
       var data = { site: SITE_ID, page: window.location.pathname, submitted_at: new Date().toISOString() };
       Array.prototype.forEach.call(inputs, function (input) {
-        data[input.name] = input.type === "checkbox" ? input.checked : (input.value || "").trim();
+        if (input.type === "radio") {
+          if (input.checked) data[input.name] = input.value;
+          else if (data[input.name] === undefined) data[input.name] = "";
+        } else if (input.type === "checkbox" && input.name === "has_photos") {
+          data.has_photos = input.checked ? "yes" : "no";
+        } else {
+          data[input.name] = input.type === "checkbox" ? input.checked : (input.value || "").trim();
+        }
       });
 
       if (!LEAD_WEBHOOK_URL) {
