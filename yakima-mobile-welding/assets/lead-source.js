@@ -2,15 +2,25 @@
   var KEYS=["utm_source","utm_medium","utm_campaign","utm_term","utm_content","gclid","fbclid","msclkid"];
   var ALL=KEYS.concat(["landing_page","referrer"]);
   var SK="lead_source_v1";
+  function cut(v,max){ return String(v||"").replace(/[\u0000-\u001f]/g,"").trim().slice(0,max); }
   function load(){ try { return JSON.parse(sessionStorage.getItem(SK) || "null"); } catch(e) { return null; } }
   function save(o){ try { sessionStorage.setItem(SK, JSON.stringify(o)); } catch(e) {} }
   var src=load();
   if(!src || typeof src!=="object"){
-    src={ landing_page: String(location.href).slice(0,500), referrer: String(document.referrer || "").slice(0,500) };
+    src={};
     try {
       var q=new URLSearchParams(location.search);
-      for(var i=0;i<KEYS.length;i++){ var v=q.get(KEYS[i]); if(v) src[KEYS[i]]=String(v).slice(0,200); }
+      for(var i=0;i<KEYS.length;i++){ var v=q.get(KEYS[i]); if(v) src[KEYS[i]]=cut(v,200); }
     } catch(e) {}
+    src.landing_page=cut(location.pathname+location.search,500);
+    var ref="";
+    try {
+      if(document.referrer){
+        var r=new URL(document.referrer);
+        if(r.hostname!==location.hostname) ref=r.origin+r.pathname;
+      }
+    } catch(e) { ref=""; }
+    src.referrer=cut(ref,500);
     save(src);
   }
   window.__leadSource=src;
